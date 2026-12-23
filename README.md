@@ -12,6 +12,7 @@ An independent, generally useful short course in options and structured products
 - Flat-volatility and downside-skew path toggles across the six lifecycle labs, with same-seed comparison statistics for barrier, autocall and loss outcomes
 - Predict-then-reveal prompts on twelve labs: the learner commits to a prediction, the lab applies the change and grades the prediction against its own live numbers
 - Device-local learner progress that marks completed lessons, counts mastered checks and lab predictions, and resumes at the latest activity or next unfinished lesson
+- A "four questions" summary and Swiss product code at the top of each product lesson, and a practice route at the end that marks every lab as core, further or specialist
 - Guided teaching scenarios and shareable setups
 - Three fictional specimen term sheets for discussion and practice
 - A single PDF containing the full lesson series

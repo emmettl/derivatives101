@@ -1,4 +1,5 @@
 import { $, C, el, fmt, pct, rng, normals, frame, ticks, statCards, histogram } from "../core";
+import { runAccumulator } from "../accumulator-engine";
 
 (function () {
   let dir = "acc",
@@ -129,33 +130,31 @@ import { $, C, el, fmt, pct, rng, normals, frame, ticks, statCards, histogram } 
       sumR = 0;
     for (let i = 0; i < paths; i++) {
       let S = 100,
-        shares = 0,
-        cost = 0,
-        day = 0,
-        alive = true;
-      let z = [],
+        z = [],
         zi = 2;
-      for (day = 1; day <= n; day++) {
-        if (zi > 1) {
-          z = normals(r);
-          zi = 0;
-        }
-        S *= Math.exp(-0.5 * sd * sd + sd * z[zi++]);
-        const q = isAcc ? (S >= k ? 1 : g) : S <= k ? 1 : g;
-        shares += q;
-        cost += q * k;
-        const hit = isAcc ? S >= b : S <= b;
-        if (hit && day >= 20) {
-          alive = false;
-          break;
-        }
-      }
-      if (!alive) ko++;
-      const dayCount = day > n ? n : day;
-      const pnl = isAcc ? shares * S - cost : cost - shares * S;
+      const outcome = runAccumulator(
+        () => {
+          if (zi > 1) {
+            z = normals(r);
+            zi = 0;
+          }
+          S *= Math.exp(-0.5 * sd * sd + sd * z[zi++]);
+          return S;
+        },
+        {
+          direction: dir,
+          strike: k,
+          knockOut: b,
+          gearing: g,
+          days: n,
+          guaranteedDays: 20,
+        },
+      );
+      if (outcome.knockedOut) ko++;
+      const pnl = outcome.pnl;
       const ret = pnl / margin;
       rets.push(ret);
-      lives.push(dayCount);
+      lives.push(outcome.life);
       sumR += ret;
       if (pnl < 0) loss++;
     }

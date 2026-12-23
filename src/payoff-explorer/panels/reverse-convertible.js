@@ -25,7 +25,7 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
     if (!payoffContext) return null;
     const { f, bar, totCpn } = payoffContext;
     const redemption = (spot) =>
-      bar > 0 ? (spot < bar ? spot + totCpn : 100 + totCpn) : Math.min(spot, 100) + totCpn;
+      bar > 0 ? (spot <= bar ? spot + totCpn : 100 + totCpn) : Math.min(spot, 100) + totCpn;
     return {
       width: 760,
       left: f.m.l,
@@ -40,7 +40,7 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
         "Reverse convertible redemption diagram. Hover to inspect; click or drag to pin a terminal level.",
       inspect: (spot) => {
         const value = redemption(spot);
-        const downside = bar > 0 && spot < bar;
+        const downside = bar > 0 && spot <= bar;
         return {
           title: `Terminal underlying ${spot.toFixed(0)}%`,
           rows: [
@@ -183,7 +183,7 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
         }
       }
       if (!done) {
-        const breached = obs === "am" ? minS < bar : S < bar;
+        const breached = obs === "am" ? minS <= bar : S <= bar;
         const c = cpn * T * 100;
         ret = breached && S < 100 ? S - 100 + c : c;
         if (breached) ki++;

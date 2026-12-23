@@ -277,7 +277,7 @@ export function priceAutocall(
     const final = levels[base + periods - 1];
     const breached =
       terms.barrierObservation === "maturity"
-        ? final < terms.barrier
+        ? final <= terms.barrier
         : minimum[path] <= effectiveBarrier && final < 100;
     if (breached) losses += 1;
     redemptionPv += discount[periods] * (breached ? final : 100);

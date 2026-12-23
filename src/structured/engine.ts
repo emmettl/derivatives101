@@ -376,7 +376,7 @@ function evaluateCoupon(path: Float64Array, p: CouponParams): StructuredResult {
     if (called) break;
   }
   const final = path[end],
-    barrierBreached = !called && final < p.barrier;
+    barrierBreached = !called && final <= p.barrier;
   if (!called) principal = barrierBreached ? final : 100;
   return baseResult(path, events, principal, coupons, {
     called,
@@ -434,7 +434,7 @@ function evaluateLock(path: Float64Array, p: LockParams): StructuredResult {
   let basePrincipal,
     barrierBreached = false;
   if (p.style === "par") {
-    barrierBreached = final < (p.barrier ?? 0);
+    barrierBreached = final <= (p.barrier ?? 0);
     basePrincipal = barrierBreached ? final : 100;
   } else basePrincipal = final;
   const principal = Math.max(basePrincipal, lockedFloor);

@@ -66,7 +66,7 @@ import { $, C, el, fmt, pct, rng, normals, frame, ticks, statCards, histogram } 
           if (S[j] < worst) worst = S[j];
           if (mn[j] < worstMin) worstMin = mn[j];
         }
-        const breached = worstMin < bar;
+        const breached = worstMin <= bar;
         const c = cpn * (months / 12) * 100;
         if (breached) ki++;
         if (breached && worst < strike) {

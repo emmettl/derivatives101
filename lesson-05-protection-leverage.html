@@ -79,8 +79,9 @@
               <div>
                 <h3 id="interactive-title">Protection budget explorer</h3>
                 <p>
-                  Change funding, protection and fees. The option cost comes
-                  from the same vanilla-pricing engine as the strategy labs.
+                  Change rates, issuer spread, protection and fees. The issuer
+                  spread only cheapens the floor; the risk-free rate also prices
+                  the call.
                 </p>
               </div>
               <span class="engine-badge">Live option engine</span>
@@ -88,15 +89,28 @@
             <div class="interactive-controls">
               <div class="control">
                 <label for="protection-rate"
-                  >Issuer funding ·
-                  <span id="protection-rate-value">4.0%</span></label
+                  >Risk-free rate ·
+                  <span id="protection-rate-value">3.0%</span></label
                 ><input
                   id="protection-rate"
                   type="range"
                   min="0"
-                  max="8"
+                  max="6"
                   step="0.1"
-                  value="4"
+                  value="3"
+                />
+              </div>
+              <div class="control">
+                <label for="protection-spread"
+                  >Issuer spread ·
+                  <span id="protection-spread-value">1.0%</span></label
+                ><input
+                  id="protection-spread"
+                  type="range"
+                  min="0"
+                  max="4"
+                  step="0.1"
+                  value="1"
                 />
               </div>
               <div class="control">
@@ -130,7 +144,7 @@
                 class="lesson-chart"
                 viewBox="0 0 760 340"
                 role="img"
-                aria-label="Equity participation across issuer funding rates"
+                aria-label="Equity participation across issuer funding spreads"
               ></svg>
             </div>
             <dl class="interactive-readout">
@@ -154,9 +168,10 @@
           </div>
           <p>
             Higher rates make the future repayment cheaper today, leaving more
-            option budget. Lower protection, longer tenor or an upside cap can
-            also improve participation, but each changes the risk or opportunity
-            set.
+            option budget. A wider issuer spread does the same, but the extra
+            participation is payment for taking more credit risk. Lower
+            protection, longer tenor or an upside cap can also improve
+            participation, but each changes the risk or opportunity set.
           </p>
         </section>
         <section id="caveats">

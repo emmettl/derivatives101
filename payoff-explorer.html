@@ -254,7 +254,8 @@
             <p class="note">
               Simulation: daily lognormal steps, zero drift, knock-out tested on
               the daily close, a guaranteed minimum of 20 accumulation days, and
-              the position marked at the final close.
+              the position marked at the final close. After an early knock-out
+              the remaining guaranteed days trade the base quantity.
             </p>
           </div>
         </div>
@@ -373,10 +374,10 @@
       <section class="panel" id="p-fcn">
         <p class="lede">
           An Asian <b>fixed coupon note</b> pays its coupon whatever happens,
-          and settles into the worst-performing share if that share is both
-          through the barrier and below the strike. Add names to the basket and
-          drop the correlation — then watch the loss probability move while the
-          coupon stays exactly where you set it.
+          and settles into the worst-performing share if any name has gone
+          through the barrier and the worst one ends below the strike. Add names
+          to the basket and drop the correlation — then watch the loss
+          probability move while the coupon stays exactly where you set it.
         </p>
         <div class="grid">
           <div class="card">

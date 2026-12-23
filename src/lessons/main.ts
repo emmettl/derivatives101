@@ -26,8 +26,9 @@ import {
   readProgress,
   recordQuizOutcome,
 } from "../shared/progress";
-import { strategyCurve, vanillaPrice } from "../strategy/engine";
+import { strategyCurve } from "../strategy/engine";
 import type { Market, OptionLeg, Side } from "../strategy/types";
+import { LESSON_ACCUMULATOR, capitalProtectedTerms } from "./terms";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const WIDTH = 760;
@@ -254,15 +255,9 @@ function initKoda(): void {
   const render = () => {
     const scenario = byId<HTMLSelectElement>("koda-scenario").value as KodaScenario;
     const params: KodaParams = {
-      kind: "koda",
+      ...LESSON_ACCUMULATOR,
       strike: value("koda-strike"),
-      knockOut: 105,
-      baseUnits: 10,
       gearing: value("koda-gearing"),
-      tenor: 0.5,
-      frequency: 1,
-      guaranteed: 0,
-      vol: 30,
       volModel: volatilityModel("koda-skew"),
     };
     const pathValues = generateKodaPath({ ...params, scenario, seed: 5197 });
@@ -347,6 +342,7 @@ function initBasket(): void {
     const params: BasketParams = {
       basis: "worst",
       coupon: 12,
+      couponRule: "fixed",
       couponLevel: 0,
       autocall: false,
       callLevel: 100,
@@ -434,41 +430,29 @@ function initParticipation(): void {
   render();
 }
 
-function capitalProtectedTerms(rate: number, protection: number, fee: number) {
-  const tenor = 5;
-  const market: Market = {
-    spot: 100,
-    volatility: 0.2,
-    tenor,
-    rate: Math.log(1 + rate),
-    dividend: 0.02,
-  };
-  const floor = protection / Math.pow(1 + rate, tenor);
-  const budget = 100 - floor - fee;
-  const call = vanillaPrice(market, "call", 100);
-  return { floor, budget, call, participation: Math.max(0, budget / call) };
-}
-
 function initProtection(): void {
   const render = () => {
-    const rate = value("protection-rate") / 100;
+    const riskFree = value("protection-rate") / 100;
+    const spread = value("protection-spread") / 100;
     const protection = value("protection-level");
     const fee = value("protection-fee");
     const points: Point[] = [];
-    for (let percent = 0; percent <= 8; percent += 0.1) {
-      points.push([percent, capitalProtectedTerms(percent / 100, protection, fee).participation]);
+    for (let step = 0; step <= 40; step += 1) {
+      const terms = capitalProtectedTerms({ riskFree, spread: step / 1000, protection, fee });
+      points.push([step / 10, terms.participation]);
     }
-    const terms = capitalProtectedTerms(rate, protection, fee);
+    const terms = capitalProtectedTerms({ riskFree, spread, protection, fee });
     drawChart([{ points }], {
-      xRange: [0, 8],
-      yRange: [0, Math.max(2.5, ...points.map((point) => point[1]))],
-      xLabel: "Issuer funding rate",
+      xRange: [0, 4],
+      yRange: [0, Math.max(2, ...points.map((point) => point[1]))],
+      xLabel: "Issuer funding spread over the risk-free rate",
       yLabel: "Equity participation",
       xFormat: (input) => `${input.toFixed(0)}%`,
       yFormat: (input) => `${input.toFixed(1)}×`,
       guides: [{ value: 1, label: "1-for-1 participation", color: "#64798a" }],
     });
-    setText("protection-rate-value", `${(rate * 100).toFixed(1)}%`);
+    setText("protection-rate-value", `${(riskFree * 100).toFixed(1)}%`);
+    setText("protection-spread-value", `${(spread * 100).toFixed(1)}%`);
     setText("protection-level-value", `${protection}%`);
     setText("protection-fee-value", fee.toFixed(1));
     setText("stat-1", terms.floor.toFixed(1));
@@ -476,7 +460,7 @@ function initProtection(): void {
     setText("stat-3", terms.call.toFixed(1));
     setText("stat-4", `${terms.participation.toFixed(2)}×`);
   };
-  onInputs(["protection-rate", "protection-level", "protection-fee"], render);
+  onInputs(["protection-rate", "protection-spread", "protection-level", "protection-fee"], render);
   render();
 }
 

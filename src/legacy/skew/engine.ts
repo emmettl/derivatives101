@@ -67,7 +67,7 @@ function surfaceVol(config: SkewConfig, strike: number): number {
 }
 
 function point(config: SkewConfig, strike: number) {
-  const localVolatility = surfaceVol(config, strike);
+  const strikeVolatility = surfaceVol(config, strike);
   const flat = optionPrices(
     config.spot,
     strike,
@@ -82,9 +82,9 @@ function point(config: SkewConfig, strike: number) {
     config.tenor,
     config.rate,
     config.dividend,
-    localVolatility,
+    strikeVolatility,
   );
-  return { strike, moneyness: strike / config.spot, localVolatility, flat, surface };
+  return { strike, moneyness: strike / config.spot, strikeVolatility, flat, surface };
 }
 
 function curve(config: SkewConfig, minimum: number, maximum: number, count?: number) {

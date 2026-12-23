@@ -83,6 +83,24 @@ test("lesson experiments expose the downside-skew toggle and gate correlation to
   expect(errors).toEqual([]);
 });
 
+test("lesson accumulator fixes daily and the lesson basket link opens fixed coupon terms", async ({
+  page,
+}) => {
+  const errors = monitorRuntimeErrors(page);
+  await page.goto("/lesson-01-koda-kodd.html");
+  await expect(page.locator("#stat-2")).toHaveText("126");
+
+  await page.goto("/lesson-03-fcn-eln.html");
+  await page.getByRole("link", { name: "Open basket lab →" }).click();
+  await expect(page.getByRole("button", { name: "Unconditional", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator('[data-control="couponLevel"]')).toBeHidden();
+  await expect(page.locator("#basket-output-tenor")).toHaveText("6 months");
+  expect(errors).toEqual([]);
+});
+
 test("every web lesson renders an engine-driven chart without runtime errors", async ({ page }) => {
   const errors = monitorRuntimeErrors(page);
   const lessons = [

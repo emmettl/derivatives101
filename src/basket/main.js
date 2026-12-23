@@ -18,6 +18,7 @@ const config = {
   defaults: {
     basis: "worst",
     coupon: 10,
+    couponRule: "conditional",
     couponLevel: 70,
     autocall: true,
     callLevel: 100,
@@ -49,11 +50,21 @@ const config = {
     {
       key: "coupon",
       type: "range",
-      label: "Conditional coupon",
+      label: "Coupon",
       min: 0,
       max: 24,
       step: 0.5,
       format: (v) => v.toFixed(1) + "% p.a.",
+    },
+    {
+      key: "couponRule",
+      type: "radio",
+      label: "Coupon rule",
+      options: [
+        ["conditional", "Conditional"],
+        ["fixed", "Unconditional"],
+      ],
+      help: "A fixed coupon note is unconditional: every scheduled coupon is paid while the note is alive.",
     },
     {
       key: "couponLevel",
@@ -63,6 +74,7 @@ const config = {
       max: 100,
       step: 1,
       format: (v) => v.toFixed(0) + "%",
+      show: (p) => p.couponRule !== "fixed",
     },
     {
       key: "autocall",
@@ -108,10 +120,11 @@ const config = {
       key: "tenor",
       type: "range",
       label: "Scheduled tenor",
-      min: 1,
+      min: 0.5,
       max: 5,
-      step: 1,
-      format: (v) => v.toFixed(0) + " years",
+      step: 0.5,
+      format: (v) =>
+        v < 1 ? `${Math.round(v * 12)} months` : `${v} ${v === 1 ? "year" : "years"}`,
     },
     {
       key: "frequency",
@@ -154,7 +167,21 @@ const config = {
     },
   ],
 };
-const state = { params: { ...config.defaults }, scenario: "random", seed: 904271 };
+// Links such as basket-lab.html?terms=fcn open the lab on another product's terms.
+const linkedTerms = {
+  fcn: {
+    coupon: 12,
+    couponRule: "fixed",
+    barrier: 70,
+    tenor: 0.5,
+    frequency: 12,
+  },
+};
+const initialParams = {
+  ...config.defaults,
+  ...linkedTerms[new URLSearchParams(location.search).get("terms")],
+};
+const state = { params: { ...initialParams }, scenario: "random", seed: 904271 };
 let pathContext = null,
   histogramContext = null,
   selectedPathDay = null,
@@ -427,9 +454,13 @@ function renderScenarios() {
 function updateBasis() {
   const worst = state.params.basis === "worst";
   $("basis-name").textContent = worst ? "Worst-of reference" : "Equal-weight basket";
+  const tests =
+    state.params.couponRule === "fixed"
+      ? "Autocall and barrier tests"
+      : "Coupon, autocall and barrier tests";
   $("basis-description").textContent = worst
-    ? "Coupon, autocall and barrier tests all use the weakest of the three normalised underlyings. Strength elsewhere is ignored."
-    : "Coupon, autocall and barrier tests use the arithmetic average. Stronger constituents can offset a weaker one.";
+    ? `${tests} all use the weakest of the three normalised underlyings. Strength elsewhere is ignored.`
+    : `${tests} use the arithmetic average. Stronger constituents can offset a weaker one.`;
 }
 function pathData() {
   const paths = BasketEngine.generatePaths({
@@ -464,7 +495,7 @@ function drawPath(result) {
   const all = result.paths.flatMap((path) => Array.from(path)),
     refs = [
       state.params.barrier,
-      state.params.couponLevel,
+      ...(state.params.couponRule === "fixed" ? [] : [state.params.couponLevel]),
       ...(state.params.autocall ? [state.params.callLevel] : []),
     ],
     min = Math.max(0, Math.min(...all, ...refs) - 10),
@@ -498,10 +529,9 @@ function drawPath(result) {
       ),
     );
   }
-  const referenceLevels = [
-    [state.params.barrier, "barrier", colors.brick, "5 4"],
-    [state.params.couponLevel, "coupon", colors.amber, "6 4"],
-  ];
+  const referenceLevels = [[state.params.barrier, "barrier", colors.brick, "5 4"]];
+  if (state.params.couponRule !== "fixed")
+    referenceLevels.push([state.params.couponLevel, "coupon", colors.amber, "6 4"]);
   if (state.params.autocall)
     referenceLevels.push([state.params.callLevel, "autocall", colors.jade, "6 4"]);
   referenceLevels
@@ -660,9 +690,9 @@ function outcomeText(result) {
     const redemption = result.physicalDelivery
       ? `1.000 unit of ${result.worstName}, worth ${result.deliveryValue.toFixed(1)} at settlement`
       : `cash principal ${result.cashPrincipal.toFixed(1)}`;
-    return `${referenceName} ended at ${result.terminalReference.toFixed(1)}, below the ${state.params.barrier.toFixed(0)} barrier. The investor receives ${redemption} plus ${result.coupons.toFixed(1)} of cash coupons.`;
+    return `${referenceName} ended at ${result.terminalReference.toFixed(1)}, at or below the ${state.params.barrier.toFixed(0)} barrier. The investor receives ${redemption} plus ${result.coupons.toFixed(1)} of cash coupons.`;
   }
-  return `${referenceName} ended at ${result.terminalReference.toFixed(1)}, at or above the ${state.params.barrier.toFixed(0)} barrier. The investor receives cash principal 100 plus ${result.coupons.toFixed(1)} of cash coupons.`;
+  return `${referenceName} ended at ${result.terminalReference.toFixed(1)}, above the ${state.params.barrier.toFixed(0)} barrier. The investor receives cash principal 100 plus ${result.coupons.toFixed(1)} of cash coupons.`;
 }
 function renderSettlement(result) {
   const host = $("basket-settlement"),
@@ -753,7 +783,7 @@ function renderRules() {
   const steps = [
     "Observe all three",
     state.params.basis === "worst" ? "Select weakest" : "Calculate average",
-    "Test coupon",
+    state.params.couponRule === "fixed" ? "Pay coupon" : "Test coupon",
     "Test autocall",
     "Determine maturity payoff",
     state.params.basis === "worst" ? "Settle cash / worst name" : "Settle cash",
@@ -929,7 +959,7 @@ $("basket-resample").addEventListener("click", () => {
   renderPath();
 });
 $("reset").addEventListener("click", () => {
-  state.params = { ...config.defaults };
+  state.params = { ...initialParams };
   state.scenario = "random";
   state.seed = 904271;
   renderControls();

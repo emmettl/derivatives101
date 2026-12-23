@@ -129,7 +129,7 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
             rows: [
               {
                 label: "Curve volatility",
-                value: percent(point.localVolatility),
+                value: percent(point.strikeVolatility),
                 color: "#2c5670",
               },
               {
@@ -144,7 +144,7 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
               },
             ],
             points: [
-              { y: context.y(point.localVolatility), color: "#2c5670" },
+              { y: context.y(point.strikeVolatility), color: "#2c5670" },
               { y: context.y(state.atmVolatility), color: "#0b1e2d" },
             ],
           };
@@ -165,7 +165,7 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
               label: "Difference",
               value: signed(point.surface[context.kind] - point.flat[context.kind], 3),
             },
-            { label: "Local volatility", value: percent(point.localVolatility) },
+            { label: "Implied volatility", value: percent(point.strikeVolatility) },
           ],
           points: [
             { y: context.y(point.surface[context.kind]), color: "#2c5670" },
@@ -257,7 +257,7 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
       right = 24,
       top = 24,
       bottom = 50;
-    const vols = curve.flatMap((point) => [point.localVolatility, state.atmVolatility]);
+    const vols = curve.flatMap((point) => [point.strikeVolatility, state.atmVolatility]);
     const minimum = Math.max(0, Math.floor((Math.min(...vols) - 0.02) * 20) / 20);
     const maximum = Math.ceil((Math.max(...vols) + 0.02) * 20) / 20;
     const x = (strikeValue) => left + ((strikeValue - 60) / 80) * (width - left - right);
@@ -266,7 +266,7 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
     const line = curve
       .map(
         (point, index) =>
-          `${index ? "L" : "M"}${x(point.strike).toFixed(2)},${y(point.localVolatility).toFixed(2)}`,
+          `${index ? "L" : "M"}${x(point.strike).toFixed(2)},${y(point.strikeVolatility).toFixed(2)}`,
       )
       .join(" ");
     const xTicks = [60, 80, 100, 120, 140];
@@ -274,7 +274,7 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
       { length: 6 },
       (_, index) => minimum + ((maximum - minimum) * index) / 5,
     );
-    svg.innerHTML = `<title>Implied volatility across strikes</title><desc>The flat line uses one volatility at every strike. The shaped curve applies the selected skew and curvature.</desc>${yTicks.map((tick) => `<line class="grid" x1="${left}" x2="${width - right}" y1="${y(tick)}" y2="${y(tick)}"></line><text class="axis" x="${left - 8}" y="${y(tick) + 3}" text-anchor="end">${percent(tick)}</text>`).join("")}${xTicks.map((tick) => `<line class="grid" x1="${x(tick)}" x2="${x(tick)}" y1="${top}" y2="${height - bottom}"></line><text class="axis" x="${x(tick)}" y="${height - bottom + 18}" text-anchor="middle">${tick}</text>`).join("")}<line class="skew-flat-line" x1="${left}" x2="${width - right}" y1="${y(state.atmVolatility)}" y2="${y(state.atmVolatility)}"></line><path class="skew-surface-line" d="${line}"></path><line class="skew-selected-guide put" x1="${x(state.putStrike)}" x2="${x(state.putStrike)}" y1="${top}" y2="${height - bottom}"></line><line class="skew-selected-guide call" x1="${x(state.callStrike)}" x2="${x(state.callStrike)}" y1="${top}" y2="${height - bottom}"></line><circle class="skew-point put" cx="${x(state.putStrike)}" cy="${y(terms.putPoint.localVolatility)}" r="5"></circle><circle class="skew-point call" cx="${x(state.callStrike)}" cy="${y(terms.callPoint.localVolatility)}" r="5"></circle><text class="axis skew-axis-title" x="${(left + width - right) / 2}" y="${height - 8}" text-anchor="middle">Strike (% of spot)</text><text class="axis skew-axis-title" x="14" y="${(top + height - bottom) / 2}" text-anchor="middle" transform="rotate(-90 14 ${(top + height - bottom) / 2})">Implied volatility</text>`;
+    svg.innerHTML = `<title>Implied volatility across strikes</title><desc>The flat line uses one volatility at every strike. The shaped curve applies the selected skew and curvature.</desc>${yTicks.map((tick) => `<line class="grid" x1="${left}" x2="${width - right}" y1="${y(tick)}" y2="${y(tick)}"></line><text class="axis" x="${left - 8}" y="${y(tick) + 3}" text-anchor="end">${percent(tick)}</text>`).join("")}${xTicks.map((tick) => `<line class="grid" x1="${x(tick)}" x2="${x(tick)}" y1="${top}" y2="${height - bottom}"></line><text class="axis" x="${x(tick)}" y="${height - bottom + 18}" text-anchor="middle">${tick}</text>`).join("")}<line class="skew-flat-line" x1="${left}" x2="${width - right}" y1="${y(state.atmVolatility)}" y2="${y(state.atmVolatility)}"></line><path class="skew-surface-line" d="${line}"></path><line class="skew-selected-guide put" x1="${x(state.putStrike)}" x2="${x(state.putStrike)}" y1="${top}" y2="${height - bottom}"></line><line class="skew-selected-guide call" x1="${x(state.callStrike)}" x2="${x(state.callStrike)}" y1="${top}" y2="${height - bottom}"></line><circle class="skew-point put" cx="${x(state.putStrike)}" cy="${y(terms.putPoint.strikeVolatility)}" r="5"></circle><circle class="skew-point call" cx="${x(state.callStrike)}" cy="${y(terms.callPoint.strikeVolatility)}" r="5"></circle><text class="axis skew-axis-title" x="${(left + width - right) / 2}" y="${height - 8}" text-anchor="middle">Strike (% of spot)</text><text class="axis skew-axis-title" x="14" y="${(top + height - bottom) / 2}" text-anchor="middle" transform="rotate(-90 14 ${(top + height - bottom) / 2})">Implied volatility</text>`;
     chartContexts["skew-curve-chart"] = {
       width,
       height,
@@ -393,7 +393,7 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
           strikeValue === state.spot ? "ATM call" : key === "put" ? "OTM put" : "OTM call";
         const change = point.surface[key] - point.flat[key];
         const selected = strikeValue === state.putStrike || strikeValue === state.callStrike;
-        return `<tr class="${selected ? "selected-row" : ""}"><td>${strikeValue}</td><td>${label}</td><td>${percent(point.localVolatility)}</td><td>${point.flat[key].toFixed(3)}</td><td>${point.surface[key].toFixed(3)}</td><td class="${change < 0 ? "event-negative" : change > 0 ? "event-positive" : "event-neutral"}">${signed(change, 3)}</td></tr>`;
+        return `<tr class="${selected ? "selected-row" : ""}"><td>${strikeValue}</td><td>${label}</td><td>${percent(point.strikeVolatility)}</td><td>${point.flat[key].toFixed(3)}</td><td>${point.surface[key].toFixed(3)}</td><td class="${change < 0 ? "event-negative" : change > 0 ? "event-positive" : "event-neutral"}">${signed(change, 3)}</td></tr>`;
       })
       .join("");
   }
@@ -451,21 +451,21 @@ import { attachHorizontalInspector } from "../../shared/svg-interaction";
     const preset = presets[state.presetId];
     byId("skew-headline").textContent = preset ? preset.name : "Custom volatility curve";
     byId("skew-summary").textContent =
-      `The ${state.putStrike.toFixed(0)} put uses ${percent(terms.putPoint.localVolatility)} rather than ${percent(state.atmVolatility)}; the ${state.callStrike.toFixed(0)} call uses ${percent(terms.callPoint.localVolatility)}. Strike selection and volatility selection are therefore one pricing decision, not two independent inputs.`;
+      `The ${state.putStrike.toFixed(0)} put uses ${percent(terms.putPoint.strikeVolatility)} rather than ${percent(state.atmVolatility)}; the ${state.callStrike.toFixed(0)} call uses ${percent(terms.callPoint.strikeVolatility)}. Strike selection and volatility selection are therefore one pricing decision, not two independent inputs.`;
     const stats = [
       [percent(state.atmVolatility), "ATM volatility", "The anchor, not the whole curve"],
       [
-        percent(terms.putPoint.localVolatility),
+        percent(terms.putPoint.strikeVolatility),
         `${state.putStrike.toFixed(0)} put volatility`,
-        `${signed((terms.putPoint.localVolatility - state.atmVolatility) * 100, 1)} points versus ATM`,
+        `${signed((terms.putPoint.strikeVolatility - state.atmVolatility) * 100, 1)} points versus ATM`,
       ],
       [
-        percent(terms.callPoint.localVolatility),
+        percent(terms.callPoint.strikeVolatility),
         `${state.callStrike.toFixed(0)} call volatility`,
-        `${signed((terms.callPoint.localVolatility - state.atmVolatility) * 100, 1)} points versus ATM`,
+        `${signed((terms.callPoint.strikeVolatility - state.atmVolatility) * 100, 1)} points versus ATM`,
       ],
       [
-        `${((terms.putPoint.localVolatility - terms.callPoint.localVolatility) * 100).toFixed(1)} vol pts`,
+        `${((terms.putPoint.strikeVolatility - terms.callPoint.strikeVolatility) * 100).toFixed(1)} vol pts`,
         "Put–call vol gap",
         "Selected downside minus upside volatility",
       ],

@@ -16,6 +16,8 @@ export type BasketScenario = "random" | "rally" | "break" | "diverge" | "selloff
 export interface BasketParams {
   basis: BasketBasis;
   coupon: number;
+  /** "fixed" pays every scheduled coupon, as a fixed coupon note does. Defaults to conditional. */
+  couponRule?: "conditional" | "fixed";
   couponLevel: number;
   autocall: boolean;
   callLevel: number;
@@ -176,7 +178,7 @@ function evaluate(paths: Float64Array[], p: BasketParams) {
       ref = reference(levels, p.basis),
       maturity = day === end,
       due = (p.coupon * (day - previous)) / DAYS,
-      passes = ref >= p.couponLevel,
+      passes = p.couponRule === "fixed" || ref >= p.couponLevel,
       coupon = passes ? due : 0;
     coupons += coupon;
     let decision = "Continue";
@@ -189,7 +191,7 @@ function evaluate(paths: Float64Array[], p: BasketParams) {
       day,
       levels,
       reference: ref,
-      couponTest: passes ? "Pass" : "Miss",
+      couponTest: p.couponRule === "fixed" ? "Unconditional" : passes ? "Pass" : "Miss",
       coupon,
       decision,
       state: called ? "Redeemed early" : maturity ? "Maturity" : "Alive",
@@ -200,7 +202,7 @@ function evaluate(paths: Float64Array[], p: BasketParams) {
   const finalLevels = paths.map((path) => path[end]),
     terminalReference = reference(finalLevels, p.basis),
     worstIndex = finalLevels.indexOf(Math.min(...finalLevels)),
-    barrierBreached = !called && terminalReference < p.barrier,
+    barrierBreached = !called && terminalReference <= p.barrier,
     principal = called || !barrierBreached ? 100 : terminalReference;
   const endLevels = paths.map((path) => path[terminationDay]),
     endReference = reference(endLevels, p.basis),

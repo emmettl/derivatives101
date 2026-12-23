@@ -264,7 +264,7 @@ export const configs = {
           ["cash", "Cash amount"],
           ["physical", "Underlying units"],
         ],
-        help: "Physical delivery applies only below the maturity barrier. Coupons and any early redemption remain cash.",
+        help: "Physical delivery applies only at or below the maturity barrier. Coupons and any early redemption remain cash.",
       },
       {
         key: "tenor",

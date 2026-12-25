@@ -195,6 +195,10 @@ select {
   padding: 64px 20px 88px;
 }
 
+.lesson-copy {
+  min-width: 0;
+}
+
 .lesson-copy section + section {
   margin-top: 64px;
   padding-top: 56px;
@@ -433,7 +437,7 @@ select {
 .lesson-chart {
   display: block;
   width: 100%;
-  min-height: 340px;
+  height: auto;
 }
 
 .chart-grid {
@@ -502,6 +506,148 @@ select {
     700 20px Cambria,
     Georgia,
     serif;
+}
+
+.four-questions {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.four-questions div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
+  padding: 14px 20px;
+}
+
+.four-questions div + div {
+  border-top: 1px solid var(--line);
+}
+
+.four-questions dt {
+  color: var(--deep);
+  font-weight: 800;
+}
+
+.four-questions dd {
+  margin: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.lesson-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.lesson-table th,
+.lesson-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lesson-table th {
+  color: var(--deep);
+}
+
+.cliff {
+  margin: 26px 0;
+}
+
+.cliff-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cliff-chart path {
+  fill: none;
+  stroke-width: 3;
+}
+
+.cliff-loss {
+  stroke: var(--brick);
+}
+
+.cliff-safe {
+  stroke: var(--jade);
+}
+
+.cliff-in {
+  fill: var(--brick);
+}
+
+.cliff-out {
+  fill: white;
+  stroke: var(--jade);
+  stroke-width: 2.5;
+}
+
+.cliff figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.term-sheet-task {
+  margin-bottom: 26px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--tint);
+}
+
+.term-sheet-task p {
+  margin: 5px 0 10px;
+}
+
+.lab-route {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-route li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lab-route a,
+.term-sheet-task a {
+  font-weight: 800;
+}
+
+.lab-route p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.lab-level {
+  place-self: start start;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.lab-level.core {
+  border-color: var(--jade);
+  background: #edf8f5;
+  color: #22695c;
 }
 
 .quiz {
@@ -709,6 +855,11 @@ select {
 }
 
 @media (width <= 620px) {
+  .four-questions div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
   .lesson-topbar a:last-child {
     font-size: 12px;
   }
@@ -747,10 +898,6 @@ select {
 
   .interactive-readout {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .lesson-chart {
-    min-height: 285px;
   }
 
   .glossary-tools {

@@ -55,6 +55,14 @@
         ></span>
       </div>
       <div class="glossary-list">
+        <article class="glossary-entry" id="accumulator">
+          <h2>Accumulator</h2>
+          <p>
+            A contract, also called a KODA, to buy a set quantity at every
+            fixing at a strike below the initial spot. It ends if the price
+            rises to the knock-out.
+          </p>
+        </article>
         <article class="glossary-entry" id="autocall">
           <h2>Autocall</h2>
           <p>
@@ -144,14 +152,6 @@
             barrier.
           </p>
         </article>
-        <article class="glossary-entry" id="coupon">
-          <h2>Coupon</h2>
-          <p>
-            An interest payment on a note, quoted as a percentage of notional.
-            Its frequency, conditions and annualisation convention matter as
-            much as the headline rate.
-          </p>
-        </article>
         <article class="glossary-entry" id="correlation">
           <h2>Correlation</h2>
           <p>
@@ -160,11 +160,34 @@
             of a worst-of basket.
           </p>
         </article>
+        <article class="glossary-entry" id="coupon">
+          <h2>Coupon</h2>
+          <p>
+            An interest payment on a note, quoted as a percentage of notional.
+            Its frequency, conditions and annualisation convention matter as
+            much as the headline rate.
+          </p>
+        </article>
+        <article class="glossary-entry" id="decumulator">
+          <h2>Decumulator</h2>
+          <p>
+            A contract, also called a KODD, to sell a set quantity at every
+            fixing at a strike above the initial spot. The quantity is geared if
+            the price rises, and the possible loss has no ceiling.
+          </p>
+        </article>
         <article class="glossary-entry" id="delta">
           <h2>Delta</h2>
           <p>
             The approximate change in an option or product value for a one-unit
             change in the underlying, holding other assumptions constant.
+          </p>
+        </article>
+        <article class="glossary-entry" id="denomination">
+          <h2>Denomination</h2>
+          <p>
+            The size of one unit of a note, such as USD 1,000. Payoffs are
+            written per denomination, not for the whole issue.
           </p>
         </article>
         <article class="glossary-entry" id="discount-certificate">
@@ -183,12 +206,48 @@
             dispersion can reduce redemption.
           </p>
         </article>
+        <article class="glossary-entry" id="dual-currency-investment">
+          <h2>Dual currency investment</h2>
+          <p>
+            A short deposit plus a sold currency option. If the other currency
+            weakens through the strike, principal is repaid in that currency.
+          </p>
+        </article>
+        <article class="glossary-entry" id="eln">
+          <h2>Equity linked note (ELN)</h2>
+          <p>
+            Usually a short note on one share, bought below par. It repays par
+            at maturity, or delivers shares if the price ends below the strike.
+          </p>
+        </article>
         <article class="glossary-entry" id="fair-value">
           <h2>Fair value</h2>
           <p>
             A model estimate of the present economic value under stated market
             inputs and assumptions. It is a reference point, not necessarily an
             executable price, and changes when the model or inputs change.
+          </p>
+        </article>
+        <article class="glossary-entry" id="financing-level">
+          <h2>Financing level</h2>
+          <p>
+            The part of a mini future’s exposure that the issuer funds. It moves
+            every day by the cost of that funding.
+          </p>
+        </article>
+        <article class="glossary-entry" id="fcn">
+          <h2>Fixed coupon note (FCN)</h2>
+          <p>
+            A short yield-enhancement note, often on the worst of several
+            shares, whose coupon is paid whatever the shares do. Only the coupon
+            is fixed. Principal is at risk.
+          </p>
+        </article>
+        <article class="glossary-entry" id="fixing">
+          <h2>Fixing</h2>
+          <p>
+            The official recording of a price for the contract. The terms must
+            name the source, the time and what happens if no price is available.
           </p>
         </article>
         <article class="glossary-entry" id="forward">
@@ -212,6 +271,13 @@
             A multiplier applied to exposure. In an accumulator, the daily
             quantity commonly increases below the strike; in leveraged products
             it magnifies returns and losses.
+          </p>
+        </article>
+        <article class="glossary-entry" id="guaranteed-period">
+          <h2>Guaranteed period</h2>
+          <p>
+            Opening periods of an accumulator or decumulator that trade in full
+            even after a knock-out.
           </p>
         </article>
         <article class="glossary-entry" id="implied-volatility">
@@ -255,6 +321,21 @@
             level and lower volatility above it.
           </p>
         </article>
+        <article class="glossary-entry" id="lock-in">
+          <h2>Lock-in</h2>
+          <p>
+            A feature that fixes a minimum repayment once a level is reached.
+            The note stays alive, unlike after an autocall.
+          </p>
+        </article>
+        <article class="glossary-entry" id="margin">
+          <h2>Margin</h2>
+          <p>
+            Collateral a client posts against a contract such as an accumulator.
+            The bank can ask for more, and it is much smaller than the maximum
+            exposure.
+          </p>
+        </article>
         <article class="glossary-entry" id="memory-coupon">
           <h2>Memory coupon</h2>
           <p>
@@ -271,6 +352,13 @@
             becomes adverse.
           </p>
         </article>
+        <article class="glossary-entry" id="non-call-period">
+          <h2>Non-call period</h2>
+          <p>
+            The opening part of a note’s life in which it cannot be called or
+            autocalled.
+          </p>
+        </article>
         <article class="glossary-entry" id="notional">
           <h2>Notional</h2>
           <p>
@@ -285,12 +373,27 @@
             product features may use different observation calendars.
           </p>
         </article>
+        <article class="glossary-entry" id="outperformance-certificate">
+          <h2>Outperformance certificate</h2>
+          <p>
+            A product that follows the underlying down one for one and pays more
+            than one for one above the strike. Forgone dividends pay for the
+            extra upside.
+          </p>
+        </article>
         <article class="glossary-entry" id="participation">
           <h2>Participation rate</h2>
           <p>
             The multiplier applied to an underlying gain. In a protected note it
             is the available option budget divided by the cost of one unit of
             the option.
+          </p>
+        </article>
+        <article class="glossary-entry" id="payout-threshold">
+          <h2>Payout threshold</h2>
+          <p>
+            The level a conditional coupon needs on its observation date. It is
+            separate from the barrier that protects principal.
           </p>
         </article>
         <article class="glossary-entry" id="physical-settlement">
@@ -317,18 +420,27 @@
             downside.
           </p>
         </article>
+        <article class="glossary-entry" id="quanto">
+          <h2>Quanto</h2>
+          <p>
+            A payoff on an asset in one currency, paid in another at a fixed
+            exchange rate. The rate difference and the correlation between the
+            asset and the currency are built into the terms.
+          </p>
+        </article>
+        <article class="glossary-entry" id="ratio">
+          <h2>Ratio</h2>
+          <p>
+            The number of underlying units per note: denomination divided by
+            strike. Deliveries round down to whole units and pay the rest in
+            cash.
+          </p>
+        </article>
         <article class="glossary-entry" id="reverse-convertible">
           <h2>Reverse convertible</h2>
           <p>
             An issuer note plus a short put. The investor receives an enhanced
             coupon and accepts conditional downside in principal.
-          </p>
-        </article>
-        <article class="glossary-entry" id="spot">
-          <h2>Spot</h2>
-          <p>
-            The price for immediate ownership or settlement of an asset, used as
-            the starting reference for many strikes and barriers.
           </p>
         </article>
         <article class="glossary-entry" id="solver-tolerance">
@@ -338,6 +450,20 @@
             before a numerical solve is treated as complete. A tighter tolerance
             usually requires more iterations and does not make the model itself
             more accurate.
+          </p>
+        </article>
+        <article class="glossary-entry" id="spot">
+          <h2>Spot</h2>
+          <p>
+            The price for immediate ownership or settlement of an asset, used as
+            the starting reference for many strikes and barriers.
+          </p>
+        </article>
+        <article class="glossary-entry" id="step-down">
+          <h2>Step-down</h2>
+          <p>
+            An autocall level that falls over time, so the note becomes easier
+            to redeem.
           </p>
         </article>
         <article class="glossary-entry" id="stop-loss">
@@ -355,11 +481,25 @@
             by later market moves unless explicitly stated.
           </p>
         </article>
+        <article class="glossary-entry" id="tenor">
+          <h2>Tenor</h2>
+          <p>
+            The contractual life of a product. A call, autocall or knock-out can
+            make the actual life shorter.
+          </p>
+        </article>
         <article class="glossary-entry" id="theta">
           <h2>Theta</h2>
           <p>
             The change in option value caused by time passing, with other
             assumptions held constant.
+          </p>
+        </article>
+        <article class="glossary-entry" id="trigger-barrier">
+          <h2>Trigger barrier</h2>
+          <p>
+            The term-sheet name for the level that causes an autocall. It is not
+            the barrier that protects principal.
           </p>
         </article>
         <article class="glossary-entry" id="vega">

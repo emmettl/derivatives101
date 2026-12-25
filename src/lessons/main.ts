@@ -17,6 +17,7 @@ import {
   type ReverseConvertibleParams,
   type StructuredScenario,
 } from "../structured/engine";
+import { applyChartSize, onResize, responsiveChartSize } from "../shared/chart-size";
 import type { PathVolatilityModel } from "../shared/simulation";
 import {
   COURSE_LESSONS,
@@ -31,8 +32,8 @@ import type { Market, OptionLeg, Side } from "../strategy/types";
 import { LESSON_ACCUMULATOR, capitalProtectedTerms } from "./terms";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const WIDTH = 760;
-const HEIGHT = 340;
+const BASE_SIZE = { width: 760, height: 340 };
+let redrawChart = (): void => {};
 const MARGIN = { left: 56, right: 22, top: 22, bottom: 45 };
 const colors = ["#3e8e7e", "#b87e24", "#2c5670"];
 
@@ -94,14 +95,18 @@ function drawChart(
   },
 ): void {
   const chart = byId<SVGSVGElement>("lesson-chart");
+  redrawChart = () => drawChart(series, options);
+  const size = responsiveChartSize(chart, BASE_SIZE, 0.85);
+  const { width, height } = size;
+  applyChartSize(chart, size);
   chart.replaceChildren();
   const values = series.flatMap((entry) => entry.points.map((point) => point[1]));
   const rawMinimum = Math.min(...values, 0);
   const rawMaximum = Math.max(...values, 1);
   const padding = Math.max(1, (rawMaximum - rawMinimum) * 0.12);
   const yRange = options.yRange ?? ([rawMinimum - padding, rawMaximum + padding] as const);
-  const plotWidth = WIDTH - MARGIN.left - MARGIN.right;
-  const plotHeight = HEIGHT - MARGIN.top - MARGIN.bottom;
+  const plotWidth = width - MARGIN.left - MARGIN.right;
+  const plotHeight = height - MARGIN.top - MARGIN.bottom;
   const x = (input: number) =>
     MARGIN.left +
     ((input - options.xRange[0]) / (options.xRange[1] - options.xRange[0])) * plotWidth;
@@ -115,7 +120,7 @@ function drawChart(
     chart.append(
       svgElement("line", {
         x1: MARGIN.left,
-        x2: WIDTH - MARGIN.right,
+        x2: width - MARGIN.right,
         y1: y(yValue),
         y2: y(yValue),
         class: "chart-grid",
@@ -134,14 +139,14 @@ function drawChart(
         x1: x(xValue),
         x2: x(xValue),
         y1: MARGIN.top,
-        y2: HEIGHT - MARGIN.bottom,
+        y2: height - MARGIN.bottom,
         class: "chart-grid",
       }),
       svgElement(
         "text",
         {
           x: x(xValue),
-          y: HEIGHT - MARGIN.bottom + 19,
+          y: height - MARGIN.bottom + 19,
           "text-anchor": "middle",
           class: "chart-axis",
         },
@@ -154,7 +159,7 @@ function drawChart(
     chart.append(
       svgElement("line", {
         x1: MARGIN.left,
-        x2: WIDTH - MARGIN.right,
+        x2: width - MARGIN.right,
         y1: y(guide.value),
         y2: y(guide.value),
         class: "chart-guide",
@@ -163,7 +168,7 @@ function drawChart(
       svgElement(
         "text",
         {
-          x: WIDTH - MARGIN.right - 5,
+          x: width - MARGIN.right - 5,
           y: y(guide.value) - 7,
           "text-anchor": "end",
           class: "chart-label",
@@ -188,7 +193,7 @@ function drawChart(
       "text",
       {
         x: MARGIN.left + plotWidth / 2,
-        y: HEIGHT - 7,
+        y: height - 7,
         "text-anchor": "middle",
         class: "chart-axis",
       },
@@ -524,7 +529,7 @@ function renderLessonProgress(): void {
   status.classList.toggle("complete", isComplete);
   status.textContent = isComplete
     ? "Lesson complete. Your progress is saved on this device."
-    : `${correct} of ${quizzes.length} checks correct. Complete both to finish this lesson.`;
+    : `${correct} of ${quizzes.length} checks correct. Answer all of them correctly to finish this lesson.`;
 }
 
 function rememberCurrentLesson(): void {
@@ -594,6 +599,7 @@ function initGlossary(): void {
 
 initQuizzes();
 initGlossary();
+onResize(() => redrawChart());
 rememberCurrentLesson();
 
 switch (document.body.dataset.lesson) {

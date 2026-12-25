@@ -33,7 +33,7 @@
           </p>
         </div>
         <aside class="lesson-meta">
-          <span>Estimated reading time</span><strong>12 minutes</strong
+          <span>Estimated reading time</span><strong>16 minutes</strong
           ><span>Companion download</span><strong>18-page lesson deck</strong
           ><a href="lessons/2_Reverse_Convertibles.pdf" download
             >Download PDF ↓</a
@@ -63,6 +63,47 @@
     </nav>
     <main class="lesson-layout">
       <article class="lesson-copy">
+        <section id="four-questions">
+          <p class="section-label">Four questions first</p>
+          <h2>The product in five lines</h2>
+          <dl class="four-questions">
+            <div>
+              <dt>What has the client sold?</dt>
+              <dd>
+                A put on the underlying, usually one that a barrier has to
+                switch on.
+              </dd>
+            </div>
+            <div>
+              <dt>What makes it worse?</dt>
+              <dd>
+                A falling price, higher volatility, a higher barrier, or another
+                name in the basket.
+              </dd>
+            </div>
+            <div>
+              <dt>Does the path matter?</dt>
+              <dd>
+                Yes if the barrier is watched during the life. If it is tested
+                only at the end, the final level decides principal.
+              </dd>
+            </div>
+            <div>
+              <dt>When does it end?</dt>
+              <dd>
+                At maturity, or earlier if the issuer calls it or an autocall
+                level is met.
+              </dd>
+            </div>
+            <div>
+              <dt>Which product code?</dt>
+              <dd>
+                1220 without a barrier, 1230 with one. Conditional coupons are
+                1255 and 1260.
+              </dd>
+            </div>
+          </dl>
+        </section>
         <section id="shape">
           <p class="section-label">In one sentence</p>
           <h2>A high coupon, paid for with your principal</h2>
@@ -187,6 +228,80 @@
             without undoing the historical breach.
           </p>
         </section>
+        <section id="cliff">
+          <p class="section-label">Protection is conditional</p>
+          <h2>A barrier is a cliff, not a floor</h2>
+          <p>
+            A barrier does not make the loss smaller. It postpones it. Take a
+            60% barrier that is tested only at the final fixing. If the
+            underlying ends at 61, the client gets 100 back. If it ends at 60,
+            the client gets 60.
+          </p>
+          <figure class="cliff">
+            <svg
+              class="cliff-chart"
+              viewBox="0 0 640 270"
+              role="img"
+              aria-labelledby="cliff-title cliff-desc"
+            >
+              <title id="cliff-title">
+                Redemption at maturity for a 60% barrier tested only at the end
+              </title>
+              <desc id="cliff-desc">
+                Redemption is 100 whenever the final level is above 60. At 60 it
+                drops straight to 60 and then falls one for one with the
+                underlying.
+              </desc>
+              <g class="chart-grid">
+                <line x1="60" x2="620" y1="40" y2="40" />
+                <line x1="60" x2="620" y1="116" y2="116" />
+                <line x1="60" x2="620" y1="230" y2="230" />
+              </g>
+              <g class="chart-axis">
+                <text x="50" y="44" text-anchor="end">100</text>
+                <text x="50" y="120" text-anchor="end">60</text>
+                <text x="50" y="234" text-anchor="end">0</text>
+                <text x="60" y="248" text-anchor="middle">0</text>
+                <text x="340" y="248" text-anchor="middle">60</text>
+                <text x="527" y="248" text-anchor="middle">100</text>
+                <text x="340" y="265" text-anchor="middle">
+                  Final level, % of initial
+                </text>
+              </g>
+              <path class="cliff-loss" d="M60 230L340 116" />
+              <path class="cliff-safe" d="M340 40L620 40" />
+              <line class="chart-guide" x1="340" x2="340" y1="40" y2="116" />
+              <circle class="cliff-in" cx="340" cy="116" r="5" />
+              <circle class="cliff-out" cx="340" cy="40" r="5" />
+              <text class="chart-label" x="352" y="82">
+                40 points, from one tick
+              </text>
+            </svg>
+            <figcaption>
+              Principal only, for a strike of 100. Coupons are paid on top.
+            </figcaption>
+          </figure>
+          <div class="concept-grid">
+            <div class="concept">
+              <strong>Tested only at the end</strong>
+              <p>
+                The whole drop can happen at the final fixing. A note that
+                looked safe the day before can lose 40 points.
+              </p>
+            </div>
+            <div class="concept">
+              <strong>Watched during the life</strong>
+              <p>
+                A touch removes the protection for good, but the amount lost
+                still depends on the final level.
+              </p>
+            </div>
+          </div>
+          <div class="callout">
+            For a developer, the difference between “below” and “at or below”
+            can be worth 40% of the notional.
+          </div>
+        </section>
         <section id="calls">
           <p class="section-label">Who decides when it ends?</p>
           <h2>Callable and autocallable are not synonyms</h2>
@@ -218,6 +333,49 @@
             tests. Adding a name raises coupon because it lowers the expected
             payout. The extra yield and the extra risk are the same fact seen
             from opposite sides.
+          </p>
+        </section>
+        <section id="currency">
+          <p class="section-label">The same trade in currencies</p>
+          <h2>Dual currency investments</h2>
+          <p>
+            A dual currency investment, or DCI, is a short deposit plus a sold
+            currency option. The client earns a high rate. If the other currency
+            weakens through the strike, the principal is repaid in that weaker
+            currency at the strike rate.
+          </p>
+          <div class="concept-grid">
+            <div class="concept">
+              <strong>The terms</strong>
+              <p>
+                USD 100,000 for one month at 12% a year. The other currency is
+                the euro, with a strike of 1.1500 dollars per euro.
+              </p>
+            </div>
+            <div class="concept">
+              <strong>The euro ends above 1.1500</strong>
+              <p>The client receives USD 100,000 plus USD 1,000 of interest.</p>
+            </div>
+            <div class="concept">
+              <strong>The euro ends at 1.1000</strong>
+              <p>
+                The principal becomes EUR 86,956.52, worth USD 95,652. With the
+                interest, the client is down about 3.3%.
+              </p>
+            </div>
+            <div class="concept">
+              <strong>Read the second number</strong>
+              <p>
+                12% is an annual rate. Over one month the most this client can
+                earn is about 1%.
+              </p>
+            </div>
+          </div>
+          <p>
+            For simplicity the interest here stays in dollars. Many contracts
+            convert it too, so the specification has to say. When the same
+            payoff is issued as a security, it is an FX discount certificate or
+            an FX reverse convertible.
           </p>
         </section>
         <section id="check">
@@ -284,6 +442,34 @@
             </div>
             <p class="quiz-feedback" aria-live="polite"></p>
           </div>
+          <div class="quiz">
+            <h3>
+              A note has a strike of 100 and a 70% barrier, tested only at the
+              final fixing with “at or below”. The underlying ends at exactly
+              70. How much principal is repaid?
+            </h3>
+            <p>Read the comparison before the number.</p>
+            <div class="quiz-options">
+              <button
+                type="button"
+                data-feedback="“At or below” includes the barrier itself, so an exact 70 counts."
+              >
+                100, because the barrier has not been crossed</button
+              ><button
+                type="button"
+                data-feedback="A barrier does not absorb the first 30 points. Once it is breached, the loss is measured from the strike."
+              >
+                97, because only the last few points are lost</button
+              ><button
+                type="button"
+                data-correct="true"
+                data-feedback="Correct. One tick higher would have repaid 100, so this fixing is worth 30 points."
+              >
+                70, because the loss is measured from the strike
+              </button>
+            </div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+          </div>
         </section>
         <section id="takeaways">
           <p class="section-label">Takeaways</p>
@@ -298,6 +484,10 @@
               <p>
                 Coupon, call and protection tests can all use different levels.
               </p>
+            </div>
+            <div>
+              <strong>A barrier is a cliff</strong>
+              <p>It postpones the loss. It does not make it smaller.</p>
             </div>
             <div>
               <strong>Callability has an owner</strong>
@@ -315,16 +505,85 @@
             </div>
           </div>
         </section>
+        <section id="practise">
+          <p class="section-label">Practise</p>
+          <h2>Use what you have just read</h2>
+          <div class="term-sheet-task">
+            <strong>Find it on the term sheet</strong>
+            <p>
+              Find the Barrier, the Trigger Barrier and the Payout Threshold,
+              and say what each one decides. Then check whether an exact touch
+              counts as a breach.
+            </p>
+            <a href="termsheets/Specimen-1-Yield-Enhancement-Note.pdf"
+              >Open the yield enhancement note specimen →</a
+            >
+          </div>
+          <p>
+            Do the core labs with this lesson. The others can wait until you
+            need them.
+          </p>
+          <ul class="lab-route">
+            <li>
+              <span class="lab-level core">Core</span>
+              <div>
+                <a href="reverse-convertible-lab.html"
+                  >Reverse Convertible Lifecycle</a
+                >
+                <p>
+                  Compare plain, barrier, callable and autocallable notes on one
+                  path.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="lab-level core">Core</span>
+              <div>
+                <a href="coupon-memory-lab.html"
+                  >Conditional Coupons and Memory</a
+                >
+                <p>
+                  Follow each coupon as it is paid, lost or carried forward.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="lab-level further">Further</span>
+              <div>
+                <a href="stepdown-autocall.html">Step-Down Autocall</a>
+                <p>See how a falling call level shortens the life of a note.</p>
+              </div>
+            </li>
+            <li>
+              <span class="lab-level further">Further</span>
+              <div>
+                <a href="lock-in-lab.html">Lock-In Mechanics</a>
+                <p>See a floor that, once reached, cannot be lost.</p>
+              </div>
+            </li>
+            <li>
+              <span class="lab-level specialist">Specialist</span>
+              <div>
+                <a href="greeks-surface.html">Greeks Surface</a>
+                <p>See the risk pile up at the barrier as maturity nears.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
       </article>
       <aside class="lesson-aside">
         <nav aria-label="On this page">
           <h2>On this page</h2>
           <ul>
+            <li><a href="#four-questions">Four questions</a></li>
             <li><a href="#shape">The core payoff</a></li>
             <li><a href="#barriers">Barrier explorer</a></li>
+            <li><a href="#cliff">The barrier cliff</a></li>
             <li><a href="#calls">Calls and baskets</a></li>
+            <li><a href="#currency">Dual currency</a></li>
             <li><a href="#check">Knowledge check</a></li>
             <li><a href="#takeaways">Takeaways</a></li>
+            <li><a href="#practise">Practise</a></li>
           </ul>
         </nav>
         <div class="aside-card">

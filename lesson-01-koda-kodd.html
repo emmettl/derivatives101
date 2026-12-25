@@ -33,7 +33,7 @@
           </p>
         </div>
         <aside class="lesson-meta">
-          <span>Estimated reading time</span><strong>10 minutes</strong
+          <span>Estimated reading time</span><strong>13 minutes</strong
           ><span>Companion download</span><strong>15-page lesson deck</strong
           ><a href="lessons/1_KODA_KODD.pdf" download>Download PDF ↓</a>
         </aside>
@@ -65,6 +65,47 @@
     </nav>
     <main class="lesson-layout">
       <article class="lesson-copy">
+        <section id="four-questions">
+          <p class="section-label">Four questions first</p>
+          <h2>The product in five lines</h2>
+          <dl class="four-questions">
+            <div>
+              <dt>What has the client sold?</dt>
+              <dd>
+                At 2× gearing, two puts a day below the strike for every call
+                bought above it.
+              </dd>
+            </div>
+            <div>
+              <dt>What makes it worse?</dt>
+              <dd>
+                A falling price, a rise in implied volatility, or puts becoming
+                dearer relative to calls.
+              </dd>
+            </div>
+            <div>
+              <dt>Does the path matter?</dt>
+              <dd>
+                Yes. Every fixing trades, and one touch of the knock-out ends
+                the contract.
+              </dd>
+            </div>
+            <div>
+              <dt>When does it end?</dt>
+              <dd>
+                At the knock-out, once any guaranteed period has run. Otherwise
+                at final expiry.
+              </dd>
+            </div>
+            <div>
+              <dt>Which product code?</dt>
+              <dd>
+                None. An accumulator is a private contract with the bank, not a
+                security.
+              </dd>
+            </div>
+          </dl>
+        </section>
         <section id="sentence">
           <p class="section-label">In one sentence</p>
           <h2>A contract to keep buying, a little every day, at a discount</h2>
@@ -195,6 +236,61 @@
             </dl>
           </div>
         </section>
+        <section id="decumulator">
+          <p class="section-label">The mirror image</p>
+          <h2>KODD: a contract to keep selling, with no ceiling on the loss</h2>
+          <p>
+            A knock-out discount decumulator, or KODD, turns the trade around.
+            The client must sell a fixed quantity at every fixing, at a strike
+            above the initial spot. It appeals to someone holding a large
+            position who would be glad to sell a little higher.
+          </p>
+          <div class="table-wrap">
+            <table class="lesson-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>KODA · accumulator</th>
+                  <th>KODD · decumulator</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>The client must</th>
+                  <td>Buy at every fixing</td>
+                  <td>Sell at every fixing</td>
+                </tr>
+                <tr>
+                  <th>Strike</th>
+                  <td>Below initial spot, for example 88</td>
+                  <td>Above initial spot, for example 112</td>
+                </tr>
+                <tr>
+                  <th>Quantity is geared</th>
+                  <td>Below the strike</td>
+                  <td>Above the strike</td>
+                </tr>
+                <tr>
+                  <th>Knock-out</th>
+                  <td>Above spot, for example 105</td>
+                  <td>Below spot, for example 95</td>
+                </tr>
+                <tr>
+                  <th>Largest loss</th>
+                  <td>The maximum exposure, if the price falls to zero</td>
+                  <td>No limit, because a price can keep rising</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Take a strike of 112, a base quantity of 10 and gearing of 2×. If
+            the price closes at 160, the client sells 20 units at 112 that are
+            worth 160 each. That one fixing costs 960. At 200 it costs 1,760. A
+            client who already owns the shares gives up that gain. A client who
+            does not has to buy them in the market first.
+          </p>
+        </section>
         <section id="anatomy">
           <p class="section-label">Term-sheet anatomy</p>
           <h2>Three numbers expose the real size</h2>
@@ -283,6 +379,34 @@
             </div>
             <p class="quiz-feedback" aria-live="polite"></p>
           </div>
+          <div class="quiz">
+            <h3>
+              A decumulator has a strike of 112, a base quantity of 10 and
+              gearing of 2×. The price closes at 130. What happens at that
+              fixing?
+            </h3>
+            <p>The decumulator is geared on the side that hurts the client.</p>
+            <div class="quiz-options">
+              <button
+                type="button"
+                data-correct="true"
+                data-feedback="Correct. Above the strike the quantity doubles, so the cost is 20 × (130 − 112) = 360."
+              >
+                The client sells 20 units at 112, giving up 360</button
+              ><button
+                type="button"
+                data-feedback="That is the base quantity. Above the strike a decumulator trades the geared quantity."
+              >
+                The client sells 10 units at 112, giving up 180</button
+              ><button
+                type="button"
+                data-feedback="A decumulator knocks out when the price falls, not when it rises."
+              >
+                Nothing, because the knock-out has ended the trade
+              </button>
+            </div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+          </div>
         </section>
         <section id="takeaways">
           <p class="section-label">Takeaways</p>
@@ -312,16 +436,64 @@
             </div>
           </div>
         </section>
+        <section id="practise">
+          <p class="section-label">Practise</p>
+          <h2>Use what you have just read</h2>
+          <div class="term-sheet-task">
+            <strong>Find it on the term sheet</strong>
+            <p>
+              Find the Forward Price, the Knock-Out Price and the Guaranteed
+              Observation Periods. Then recompute the maximum exposure from the
+              daily quantity.
+            </p>
+            <a href="termsheets/Specimen-3-OTC-Accumulator.pdf"
+              >Open the OTC accumulator specimen →</a
+            >
+          </div>
+          <p>
+            Do the core labs with this lesson. The others can wait until you
+            need them.
+          </p>
+          <ul class="lab-route">
+            <li>
+              <span class="lab-level core">Core</span>
+              <div>
+                <a href="koda-kodd-lab.html">KODA / KODD Lifecycle</a>
+                <p>
+                  Step through every fixing, then switch the terms to a
+                  decumulator.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="lab-level further">Further</span>
+              <div>
+                <a href="payoff-explorer.html#acc">Accumulator payoff</a>
+                <p>Compare one day’s payoff with 2,000 simulated contracts.</p>
+              </div>
+            </li>
+            <li>
+              <span class="lab-level specialist">Specialist</span>
+              <div>
+                <a href="dynamic-hedging.html">Dynamic Hedging</a>
+                <p>See what the bank does each day to stay hedged.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
       </article>
       <aside class="lesson-aside">
         <nav aria-label="On this page">
           <h2>On this page</h2>
           <ul>
+            <li><a href="#four-questions">Four questions</a></li>
             <li><a href="#sentence">The contract</a></li>
             <li><a href="#path">Path explorer</a></li>
+            <li><a href="#decumulator">Decumulators</a></li>
             <li><a href="#anatomy">Terms and exposure</a></li>
             <li><a href="#check">Knowledge check</a></li>
             <li><a href="#takeaways">Takeaways</a></li>
+            <li><a href="#practise">Practise</a></li>
           </ul>
         </nav>
         <div class="aside-card">
